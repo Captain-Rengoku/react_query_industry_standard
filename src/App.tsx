@@ -1,5 +1,5 @@
-import { Routes, Route } from "react-router";
-import Home from "./components/Home";
+import { Routes, Route, Navigate } from "react-router";
+import NormalUpdate from "./components/NormalUpdate";
 import Navbar from "./components/Navbar";
 import { FreshUserResponse, StaleUserResponse } from "./components/StaleFreshUserResponse";
 import { InfiniteQuering } from "./components/InfiniteQuering";
@@ -10,16 +10,18 @@ import OptimisticUpdate from "./components/OptimisticUpdate";
 
 const App = () => {
   return (
-    <div className="flex flex-col items-center border-x-2 border-gray-500 h-full max-w-5xl">
+    <div className="flex flex-col items-center border-x-2 border-gray-500 h-full max-w-6xl">
       <Navbar/>
       <Routes>
-        <Route path="/" element={<Home />} />
+        {/* Auto redirect home route to /normalupdate */}
+        <Route path="/" element={<Navigate to="/staleuserresponse" replace />} />
         <Route path="/staleuserresponse" element={<StaleUserResponse />} />
         <Route path="/freshuserresponse" element={<FreshUserResponse />} />
         <Route path="/infinitequering" element={<InfiniteQuering />} />
         <Route path="/dataprefetching" element={<DataPrefetching />} />
         <Route path="/infinitepostsloadmore" element={<InfinitePostsLoadMore />} />
         <Route path="/virtualscrolling" element={<VirtualScrolling />} />
+        <Route path="/normalupdate" element={<NormalUpdate />} />
         <Route path="/optimisticupdate" element={<OptimisticUpdate />} />
       </Routes>
     </div>

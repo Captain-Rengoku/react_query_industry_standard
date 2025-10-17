@@ -18,6 +18,18 @@ export function InfiniteQuering() {
         Infinite Query with Pagination
       </h1>
 
+      <p className="text-gray-400 text-lg sm:max-w-4xl mx-auto">
+        This example demonstrates how to fetch paginated data infinitely using
+        React Query's <code>useInfiniteQuery</code>. The query fetches
+        additional pages of users when the "Load More" button is clicked or
+        automatically when scrolling to the bottom (if implemented). React Query
+        handles caching and merging all pages, which allows us to use{" "}
+        <code>flatMap</code> to combine all users into a single array for
+        rendering. This approach simplifies infinite scrolling and data
+        management in large datasets.
+      </p>
+      <p className="text-yellow-400 text-lg sm:max-w-4xl mx-auto">Check the Network tab in inspect to understand!</p>
+
       <div className="grid grid-cols-2 gap-4">
         {users?.map((user) => (
           <Card user={user} key={user.id} />
@@ -29,7 +41,11 @@ export function InfiniteQuering() {
         disabled={!hasNextPage || isFetchingNextPage}
         className="rounded-lg bg-green-500 hover:bg-green-600 p-2 text-2xl text-black font-bold"
       >
-        {isFetchingNextPage || isFetching ? "Loading..." : hasNextPage ? "Load More" : "No More Users"}
+        {isFetchingNextPage || isFetching
+          ? "Loading..."
+          : hasNextPage
+          ? "Load More"
+          : "No More Users"}
       </button>
     </div>
   );

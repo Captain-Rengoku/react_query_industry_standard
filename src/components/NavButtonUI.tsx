@@ -16,11 +16,11 @@ const NavButtonLink: React.FC<NavButtonLinkProps> = ({
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `px-4 py-2 rounded-lg font-semibold transition-colors flex items-center text-center
+        `px-4 py-2 rounded-lg font-semibold transition-colors flex items-center justify-center
         ${
           isActive
             ? "bg-indigo-600 text-white"
-            : "bg-gray-200 text-gray-900 hover:bg-gray-400"
+            : "bg-indigo-300 text-gray-900 hover:bg-indigo-500"
         } 
         ${className}`
       }

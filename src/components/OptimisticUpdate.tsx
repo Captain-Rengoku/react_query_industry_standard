@@ -120,15 +120,24 @@ function OptimisticUpdate() {
   return (
     <>
       {/* Title */}
-      <h1 className="text-4xl font-bold text-indigo-500 mb-4">Optimistic Update</h1>
+      <h1 className="text-4xl font-bold text-green-300">
+        Optimistic Update
+      </h1>
+      <p className="text-gray-400 text-lg mt-6 sm:max-w-2xl">
+        In an optimistic update, the UI updates instantly before the server
+        confirms the change. If the request fails, React Query rolls back to the
+        previous state, creating a faster and smoother user experience.
+      </p>
 
       {/* Grid of user cards */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4 mt-8">
         {/* Map through users. If a user id is in optimisticIds, dim it with opacity-50 */}
         {data?.map((user) => (
           <div
             key={user.id}
-            className={optimisticIds.includes(user.id) ? "opacity-50" : "opacity-100"}
+            className={
+              optimisticIds.includes(user.id) ? "opacity-50" : "opacity-100"
+            }
           >
             {/* Card component that also supports optimistic *delete* internally */}
             <OptimisticDeleteCard user={user} />
@@ -136,7 +145,7 @@ function OptimisticUpdate() {
         ))}
 
         {/* Action area: create a new user (optimistic) */}
-        <div className="flex rounded-xl h-56 w-96">
+        <div className="flex rounded-xl h-52 w-96">
           <button
             onClick={handleCreate}
             className="rounded-lg bg-indigo-500 hover:bg-indigo-600 p-4 h-fit w-fit m-auto

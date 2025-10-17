@@ -15,13 +15,13 @@ const InfinitePostsLoadMore = () => {
         page.posts.map((post: Post) => (
           <div
             key={post.id}
-            className="bg-gray-700 font-bold p-4 rounded-lg space-y-1"
+            className="bg-slate-900 w-2xl font-bold p-4 rounded-lg space-y-1"
           >
             <h2 className="text-lg">
               {post.id}. {post.title}
             </h2>
             <p className="text-sm font-normal">{post.content}</p>
-            <p className="text-xs text-gray-300">❤️ {post.likes}</p>
+            <p className="text-xs text-slate-300">❤️ {post.likes}</p>
           </div>
         ))
       )}
@@ -29,8 +29,8 @@ const InfinitePostsLoadMore = () => {
       <button
         onClick={() => fetchNextPage()}
         disabled={!hasNextPage}
-        className="p-2 bg-blue-500 rounded-lg font-bold w-full cursor-pointer hover:bg-blue-600
-        disabled:cursor-not-allowed disabled:bg-red-400 text-black"
+        className="p-2 bg-indigo-500 rounded-lg text-lg font-bold w-full cursor-pointer hover:bg-indigo-600
+        disabled:cursor-not-allowed disabled:bg-red-400"
       >
         {hasNextPage ? "Load More.." : "No more Posts!"}
       </button>

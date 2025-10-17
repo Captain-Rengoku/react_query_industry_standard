@@ -40,3 +40,31 @@ body {
   justify-content: center;
 }
 
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b; /* slate-800 */
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6366f1; /* indigo-500 */
+  border-radius: 12px;
+  height: 40px;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #818cf8; /* indigo-400 */
+}
+
+.scroll-container {
+  padding-right: 12px; /* gap between scrollbar and window edge */
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 12px;
+}
