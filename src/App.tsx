@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router";
+import { Routes, Route } from "react-router";
 import NormalUpdate from "./components/NormalUpdate";
 import Navbar from "./components/Navbar";
 import { FreshUserResponse, StaleUserResponse } from "./components/StaleFreshUserResponse";
@@ -13,9 +13,7 @@ const App = () => {
     <div className="flex flex-col items-center border-x-2 border-gray-500 h-full max-w-6xl">
       <Navbar/>
       <Routes>
-        {/* Auto redirect home route to /normalupdate */}
-        <Route path="/" element={<Navigate to="/staleuserresponse" replace />} />
-        <Route path="/staleuserresponse" element={<StaleUserResponse />} />
+        <Route path="/" element={<StaleUserResponse />} />
         <Route path="/freshuserresponse" element={<FreshUserResponse />} />
         <Route path="/infinitequering" element={<InfiniteQuering />} />
         <Route path="/dataprefetching" element={<DataPrefetching />} />
